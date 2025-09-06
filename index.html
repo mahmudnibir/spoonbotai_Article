@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://aistudiocdn.com/react@^19.1.1/",
+        "react": "https://aistudiocdn.com/react@^19.1.1",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0",
+        "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+        "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+        "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+        "firebase/analytics": "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js",
+        "firebase/": "https://aistudiocdn.com/firebase@^12.2.1/"
+      }
+    }
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>Spoonbot AI | AI Recipe Generator</title>
+    <meta name="description" content="Generate delicious recipes from the ingredients you have on hand. Spoonbot AI helps you reduce food waste and discover new meal ideas with the power of AI." />
+    <meta name="keywords" content="recipe generator, AI chef, cooking with AI, pantry recipes, food waste, meal ideas, Gemini API" />
+    <meta name="author" content="Spoonbot AI" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://spoonbot.netlify.app/" />
+    <meta property="og:title" content="Spoonbot AI | AI Recipe Generator" />
+    <meta property="og:description" content="Generate delicious recipes from the ingredients you have on hand with our powerful AI chef." />
+    <meta property="og:image" content="https://spoonbot.netlify.app/social-preview.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://spoonbot.netlify.app/" />
+    <meta property="twitter:title" content="Spoonbot AI | AI Recipe Generator" />
+    <meta property="twitter:description" content="Generate delicious recipes from the ingredients you have on hand with our powerful AI chef." />
+    <meta property="twitter:image" content="https://spoonbot.netlify.app/social-preview.png" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Lora', serif;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes slideInUp {
+        from { transform: translateY(100%); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+      .animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+      .animate-fade-in-down { animation: fadeInDown 0.2s ease-out forwards; }
+      .animate-slide-in-up { animation: slideInUp 0.5s ease-out forwards; }
+
+      /* Hide scrollbar utility */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+      
+      .horizontal-scroll-fade {
+        -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+        mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+      }
+      
+      .vertical-scroll-fade {
+        -webkit-mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);
+        mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);
+      }
+      
+      /* Hide number input arrows */
+      /* Chrome, Safari, Edge, Opera */
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      /* Firefox */
+      input[type=number].no-scrollbar {
+        -moz-appearance: textfield;
+      }
+
+      /* Blog content styling fallback */
+      .blog-content-view p {
+        margin-bottom: 1rem;
+        line-height: 1.7;
+      }
+      .blog-content-view a {
+        color: #2563eb; /* blue-600 */
+        text-decoration: underline;
+      }
+      .blog-content-view a:hover {
+        color: #1d4ed8; /* blue-700 */
+      }
+      .blog-content-view img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.5rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+        display: block;
+      }
+      .blog-content-view h2,
+      .blog-content-view h3,
+      .blog-content-view h4 {
+          font-family: 'Lora', serif;
+          font-weight: 700;
+          margin-top: 2rem;
+          margin-bottom: 1rem;
+          color: #1e3a8a; /* A darker blue for headings */
+      }
+      .blog-content-view h2 {
+          font-size: 1.875rem; /* text-3xl */
+          border-bottom: 2px solid #e5e7eb; /* gray-200 */
+          padding-bottom: 0.5rem;
+      }
+      .blog-content-view h3 {
+          font-size: 1.5rem; /* text-2xl */
+      }
+      .blog-content-view h4 {
+          font-size: 1.25rem; /* text-xl */
+      }
+      .blog-content-view ul,
+      .blog-content-view ol {
+          margin-left: 1.5rem;
+          margin-bottom: 1rem;
+          list-style-position: outside;
+      }
+      .blog-content-view ul {
+          list-style-type: disc;
+      }
+      .blog-content-view ol {
+          list-style-type: decimal;
+      }
+      .blog-content-view li {
+          margin-bottom: 0.5rem;
+          line-height: 1.7;
+      }
+      .blog-content-view blockquote {
+          border-left: 4px solid #6ee7b7; /* emerald-300 */
+          background-color: #f0fdf4; /* emerald-50 */
+          padding: 1rem 1.5rem;
+          margin: 1.5rem 0;
+          font-style: italic;
+          color: #064e3b; /* emerald-900 */
+      }
+      .blog-content-view blockquote p {
+          margin-bottom: 0;
+      }
+
+      @media print {
+        body {
+          font-family: sans-serif;
+          color: #000;
+          background-color: #fff !important;
+        }
+
+        /* Hide everything by default */
+        body * {
+          visibility: hidden;
+        }
+
+        /* Make only the printable area and its children visible */
+        .printable-area, .printable-area *,
+        .printable-shop-list, .printable-shop-list * {
+            visibility: visible;
+        }
+
+        /* Re-hide elements explicitly marked as no-print inside the printable area */
+        .printable-area .no-print, .printable-area .no-print *,
+        .printable-shop-list .no-print, .printable-shop-list .no-print * {
+            visibility: hidden;
+            display: none !important;
+        }
+
+        /* Position the printable area to take up the whole page */
+        .printable-area, .printable-shop-list {
+            position: absolute;
+            left: 0;
+            top: 0;
+            margin: 20px;
+            padding: 0;
+            width: calc(100% - 40px);
+            border: none !important;
+            box-shadow: none !important;
+        }
+        
+        h2, h3, h4, p, li {
+            color: #000 !important;
+        }
+        h2, h3, h4 {
+            page-break-after: avoid;
+        }
+        ul, ol {
+            page-break-before: avoid;
+        }
+        img {
+            display: none; /* Hide images in print view */
+        }
+
+        /* Specific styles for shopping list print */
+        .printable-shop-list .list-container {
+            display: block !important;
+            grid-template-columns: 1fr !important;
+        }
+        .printable-shop-list .list-item {
+            page-break-inside: avoid;
+        }
+        .printable-shop-list input[type="checkbox"] {
+            display: inline-block;
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1rem;
+            height: 1rem;
+            border: 1px solid #333;
+            vertical-align: -2px;
+            margin-right: 0.75rem;
+            background-color: #fff;
+        }
+        .printable-shop-list input[type="checkbox"]:checked::before {
+            content: '';
+            display: block;
+            width: 0.6rem;
+            height: 0.6rem;
+            margin: 2px;
+            background-color: #000;
+        }
+        .printable-shop-list .strikethrough-on-print {
+            text-decoration: line-through;
+            color: #666;
+        }
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
