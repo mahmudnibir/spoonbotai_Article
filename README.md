@@ -1,20 +1,111 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# SpoonBot AI 🍳🤖
 
-This contains everything you need to run your app locally.
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![Vite](https://img.shields.io/badge/Built%20With-Vite-646CFF.svg)
+![React](https://img.shields.io/badge/React-18.2.0-61DAFB.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0.0-3178C6.svg)
 
-View your app in AI Studio: https://ai.studio/apps/drive/11L0Q_K40k7cjCMxUgKur0KO5MlCKX3eQ
-
-## Run Locally
-
-**Prerequisites:**  Node.js
+## 🌟 Overview
+**SpoonBot AI** is a web application designed to help users generate creative and personalized recipes based on the ingredients they have on hand. By leveraging the power of the **Gemini API**, the app reduces food waste and inspires users to explore new meal ideas tailored to their preferences.
 
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🚀 Features
+- **Ingredient Input**: Add ingredients you have in your pantry.
+- **AI Recipe Generation**: Get recipes based on your ingredients, dietary preferences, and calorie limits.
+- **Customizable Filters**: Choose dietary preferences (e.g., Vegan, Keto), cuisine types, and calorie targets.
+- **Recipe Display**: View detailed recipes with ingredients, instructions, prep time, servings, and nutritional info.
+- **Interactive Features**: Scale servings, share recipes, and rate them.
+- **Modern UI**: Clean, responsive design with animations and user-friendly components.
+
+---
+
+## 🛠️ Tech Stack
+- **Frontend**: React, TypeScript
+- **Build Tool**: Vite
+- **API**: Gemini API
+- **Hosting**: Netlify
+
+---
+
+## 📦 Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/mahmudnibir/spoonbotai.git
+   ```
+
+2. Navigate to the project directory:
+   ```bash
+   cd spoonbotai
+   ```
+
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+4. Create a `.env.local` file and add your Gemini API key:
+   ```env
+   GEMINI_API_KEY=your-api-key-here
+   ```
+
+5. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+6. Build for production:
+   ```bash
+   npm run build
+   ```
+
+---
+
+## 🌐 Deployment
+This project is hosted on **Netlify**. To deploy:
+1. Build the project:
+   ```bash
+   npm run build
+   ```
+2. Drag and drop the `dist` folder into the Netlify dashboard.
+3. Alternatively, use the Netlify CLI:
+   ```bash
+   netlify deploy
+   ```
+
+---
+
+## 📊 GitHub Stats
+![GitHub Repo stars](https://img.shields.io/github/stars/mahmudnibir/spoonbotai?style=social)
+![GitHub forks](https://img.shields.io/github/forks/mahmudnibir/spoonbotai?style=social)
+![GitHub contributors](https://img.shields.io/github/contributors/mahmudnibir/spoonbotai)
+
+---
+
+## 📄 License
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙌 Acknowledgements
+- **Gemini API** for powering the recipe generation.
+- **Vite** for the fast build tool.
+- **Netlify** for seamless deployment.
+
+---
+
+## 🤝 Contributing
+Contributions are welcome! Feel free to fork the repository and submit a pull request.
+
+---
+
+## 📞 Contact
+For any inquiries, please contact:
+- **Author**: Mahmud Nibir
+- **GitHub**: [mahmudnibir](https://github.com/mahmudnibir)
+- **Email**: info@nibirmahmud.me
+
+---
+
+### Made with ❤️ by Mahmud Nibir
